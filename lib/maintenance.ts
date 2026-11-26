@@ -1,2 +1,2 @@
 // Set to false to restore the storefront.
-export const maintenanceEnabled = false;
+export const maintenanceEnabled = true;
