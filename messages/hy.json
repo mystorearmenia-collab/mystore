@@ -91,7 +91,10 @@
       "TransitionsAmethyst": "Transitions ամեթիստ",
       "TransitionsBrown": "Transitions շագանակագույն",
       "PolarizedGradientGraphite": "Բևեռացված գրաֆիտային գրադիենտ"
-    }
+    },
+    "outOfStock": "Առկա չէ",
+    "checkAvailability": "Ճշտել առկայությունը",
+    "callAvailability": "Զանգահարել և ճշտել առկայությունը"
   },
   "category": {
     "backHome": "Գլխավոր էջ",

@@ -8,7 +8,7 @@ import type { Variant } from "./variants";
 export { pick, formatPrice } from "./format";
 export type { Tri } from "./format";
 
-export type Availability = "in-stock" | "on-request";
+export type Availability = "in-stock" | "on-request" | "out-of-stock" | "check-availability";
 
 export type ProductSpecAttr = { label: Tri; value: Tri };
 export type ProductSpecSection = { title: Tri; attrs: ProductSpecAttr[] };

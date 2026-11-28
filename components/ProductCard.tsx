@@ -1,5 +1,7 @@
 "use client";
 
+import { availabilityColor, availabilityLabel } from "@/lib/availability";
+
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import ProductVisual from "./ProductVisual";
@@ -7,13 +9,11 @@ import { HeartIcon } from "./icons";
 import Prices from "./Prices";
 import { useProductModal } from "./ProductModal";
 import { pick } from "@/lib/format";
-import type { Availability, Product } from "@/lib/catalog";
+import { store } from "@/lib/catalog";
+import type { Product } from "@/lib/catalog";
 import type { Locale } from "@/i18n/routing";
 
-const dotColor: Record<Availability, string> = {
-  "in-stock": "var(--orange)",
-  "on-request": "#6f6f6f",
-};
+
 
 export default function ProductCard({ product }: { product: Product }) {
   const [wishlisted, setWishlisted] = useState(false);
@@ -69,13 +69,19 @@ export default function ProductCard({ product }: { product: Product }) {
         <div className="mt-auto">
           <Prices price={product.price} credit={product.creditPrice} onRequest={product.priceOnRequest} />
 
+          {product.availability === "check-availability" && (
+            <a href={`tel:${store.phone.replace(/\s/g, "")}`} onClick={(event) => event.stopPropagation()} onKeyDown={(event) => event.stopPropagation()} className="mt-3 inline-block text-sm text-orange hover:underline">
+              {t("callAvailability")}
+            </a>
+          )}
+
           <div className="mt-3 flex items-center justify-between gap-2">
             <p className="flex items-center gap-2 text-[0.775rem] text-muted">
               <span
                 className="h-1.5 w-1.5 rounded-full"
-                style={{ background: dotColor[product.availability] }}
+                style={{ background: availabilityColor[product.availability] }}
               />
-              {product.availability === "in-stock" ? t("inStock") : t("onRequest")}
+              {t(availabilityLabel[product.availability])}
             </p>
             <span className="text-[0.775rem] font-medium text-muted transition-colors duration-300 group-hover:text-orange">
               {t("specs")} →

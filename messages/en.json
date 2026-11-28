@@ -91,7 +91,10 @@
       "TransitionsAmethyst": "Transitions Amethyst",
       "TransitionsBrown": "Transitions Brown",
       "PolarizedGradientGraphite": "Polarized Gradient Graphite"
-    }
+    },
+    "outOfStock": "Out of stock",
+    "checkAvailability": "Check availability",
+    "callAvailability": "Call to check availability"
   },
   "category": {
     "backHome": "Back to home",

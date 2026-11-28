@@ -91,7 +91,10 @@
       "TransitionsAmethyst": "Transitions аметистовые",
       "TransitionsBrown": "Transitions коричневые",
       "PolarizedGradientGraphite": "Поляризованные, графитовый градиент"
-    }
+    },
+    "outOfStock": "Нет в наличии",
+    "checkAvailability": "Уточнить наличие",
+    "callAvailability": "Позвонить и уточнить наличие"
   },
   "category": {
     "backHome": "На главную",

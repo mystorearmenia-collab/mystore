@@ -17,6 +17,7 @@ export type Variant = {
   /** Extra angles for this variant (the modal gallery); falls back to `image`. */
   images?: string[];
   inStock: boolean;
+  availability?: import("./catalog").Availability;
 };
 
 export type Selection = Partial<Record<"color" | "storage" | "ram" | "sim" | "processor" | "size" | "lens" | "packaging", string>>;

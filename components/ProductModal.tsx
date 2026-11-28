@@ -1,5 +1,7 @@
 "use client";
 
+import { availabilityColor, availabilityLabel, productAvailability } from "@/lib/availability";
+
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import ProductGallery from "./ProductGallery";
@@ -8,13 +10,11 @@ import Prices from "./Prices";
 import VariantPicker from "./VariantPicker";
 import { findVariant, type Selection } from "@/lib/variants";
 import { pick, formatPrice } from "@/lib/format";
-import type { Availability, Product } from "@/lib/catalog";
+import type { Product } from "@/lib/catalog";
+import { store } from "@/lib/catalog";
 import type { Locale } from "@/i18n/routing";
 
-const dotColor: Record<Availability, string> = {
-  "in-stock": "var(--orange)",
-  "on-request": "#6f6f6f",
-};
+
 
 type Ctx = { open: (product: Product) => void };
 const ProductModalContext = createContext<Ctx | null>(null);
@@ -71,7 +71,7 @@ export function ProductModalProvider({ children }: { children: ReactNode }) {
   const shownSpecs = variant?.specs ?? product?.specs ?? [];
   const addOnPrice = addOnSelected ? (product?.addOn?.price ?? 0) : 0;
   const shownPrice = (variant?.price ?? product?.price ?? 0) + addOnPrice;
-  const shownAvailability = variant && product?.brand === "Samsung" ? (variant.inStock ? "in-stock" : "on-request") : product?.availability;
+  const shownAvailability = product ? productAvailability(product, variant) : undefined;
   const baseCredit = variant ? variant.credit : (product?.creditPrice ?? null);
   const shownCredit = baseCredit == null ? null : baseCredit + addOnPrice;
 
@@ -150,11 +150,17 @@ export function ProductModalProvider({ children }: { children: ReactNode }) {
                 <p className="ml-auto flex items-center gap-2 text-[0.8rem] text-muted">
                   <span
                     className="h-1.5 w-1.5 rounded-full"
-                    style={{ background: dotColor[shownAvailability ?? product.availability] }}
+                    style={{ background: availabilityColor[shownAvailability ?? product.availability] }}
                   />
-                  {shownAvailability === "in-stock" ? t("inStock") : t("onRequest")}
+                  {t(availabilityLabel[shownAvailability ?? product.availability])}
                 </p>
               </div>
+
+              {shownAvailability === "check-availability" && (
+                <a href={`tel:${store.phone.replace(/\s/g, "")}`} className="btn btn-primary">
+                  {t("callAvailability")} · {store.phone}
+                </a>
+              )}
 
               {shownSpecs.length > 0 && (
                 <div>
